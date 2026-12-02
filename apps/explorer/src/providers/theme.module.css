@@ -31,5 +31,6 @@
 .comboboxOption {
     &[data-combobox-selected] {
         color: var(--mantine-primary-color-contrast);
+        --mantine-color-cartesi-text: var(--mantine-primary-color-contrast);
     }
 }
