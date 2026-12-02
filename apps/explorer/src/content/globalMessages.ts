@@ -11,6 +11,10 @@ export const globalMessages = {
     },
     error: {
         generic: "Something went wrong.",
+        responseTooLarge:
+            "The node could not return this page because it is too large. Try a smaller page size.",
+        fetchApplications: "Could not fetch the applications.",
+        fetchInputs: "Could not fetch the inputs.",
     },
     format: {
         short: "Short format",

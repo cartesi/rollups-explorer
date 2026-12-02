@@ -24,6 +24,7 @@ import { isAddress } from "viem";
 import { CycleRangeFormatted } from "../components/CycleRangeFormatted";
 import { useEpochStatusColor } from "../components/epoch/useEpochStatusColor";
 import { InputList } from "../components/input/InputList";
+import { ListFetchError } from "../components/ListFetchError";
 import { isRefundableEpoch } from "../components/refund/lib/refundUtils";
 import PageTitle from "../components/layout/PageTitle";
 import { NextPagination } from "../components/navigation/NextPagination";
@@ -33,6 +34,8 @@ type Props = {
     application: Application;
     epoch: Epoch;
     inputs: Input[];
+    /** Shown in place of the inputs when they could not be fetched. */
+    inputsError?: string;
     pagination?: Pagination;
     tournament?: Tournament;
 };
@@ -50,6 +53,7 @@ const NoInputs = () => (
 export const EpochPage: FC<Props> = ({
     epoch,
     inputs,
+    inputsError,
     pagination,
     application,
     tournament,
@@ -116,7 +120,8 @@ export const EpochPage: FC<Props> = ({
                 <TbInbox size={theme.other.mdIconSize} />
                 <Title order={3}>Inputs</Title>
             </Group>
-            {inputs.length > 0 && (
+            {inputsError && <ListFetchError message={inputsError} />}
+            {!inputsError && inputs.length > 0 && (
                 <InputList
                     inputs={inputs}
                     application={application}
@@ -127,7 +132,7 @@ export const EpochPage: FC<Props> = ({
                     }
                 />
             )}
-            {isEmpty(inputs) && <NoInputs />}
+            {!inputsError && isEmpty(inputs) && <NoInputs />}
             {pagination && <NextPagination pagination={pagination} />}
         </Stack>
     );

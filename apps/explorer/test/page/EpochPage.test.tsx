@@ -1,6 +1,7 @@
 import type { Application, Input } from "@cartesi/client";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { content } from "../../src/content";
 import { EpochPage } from "../../src/page/EpochPage";
 import { applications } from "../../src/stories/data";
 import { createDepositInput } from "../../src/stories/deposits";
@@ -42,6 +43,22 @@ const application = {
 } satisfies Application;
 
 describe("EpochPage", () => {
+    it("should show the inputs error in place of the input list", () => {
+        render(
+            <EpochPage
+                application={application}
+                epoch={epoch}
+                inputs={[]}
+                inputsError={content.global.error.responseTooLarge}
+            />,
+        );
+
+        expect(
+            screen.getByText(content.global.error.responseTooLarge),
+        ).toBeInTheDocument();
+        expect(screen.queryByText("no inputs.")).not.toBeInTheDocument();
+    });
+
     it("should flag the epoch as disputed while root matches are active", () => {
         render(
             <EpochPage

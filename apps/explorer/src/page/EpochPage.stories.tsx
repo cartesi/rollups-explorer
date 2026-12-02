@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs";
 import { getUnixTime, subMinutes, subSeconds } from "date-fns";
 import { keccak256 } from "viem";
 import { Hierarchy } from "../components/navigation/Hierarchy";
+import { content } from "../content";
 import { applications } from "../stories/data";
 import { EpochPage } from "./EpochPage";
 import { createTournament } from "../stories/prt";
@@ -361,5 +362,14 @@ export const ForeclosedAcceptedEpoch: Story = {
         application: foreclosedApp,
         epoch: refundEpochs[1],
         inputs: [acceptedDepositInput],
+    },
+};
+
+export const InputsTooLarge: Story = {
+    render: WithBreadcrumb,
+    args: {
+        ...Open.args,
+        inputs: [],
+        inputsError: content.global.error.responseTooLarge,
     },
 };
