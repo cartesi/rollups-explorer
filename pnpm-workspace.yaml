@@ -16,9 +16,11 @@ strictDepBuilds: true
 blockExoticSubdeps: true
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
-    - "@cartesi/client@2.0.0-alpha.41"
-    - "@cartesi/react@2.0.0-alpha.45"
-    - "@cartesi/rpc@2.0.0-alpha.30"
+    - "@cartesi/brand@0.1.0-beta.1"
+    - "@cartesi/client@2.0.0-beta.1"
+    - "@cartesi/codec@1.0.0-beta.1"
+    - "@cartesi/react@2.0.0-beta.1"
+    - "@cartesi/rpc@2.0.0-beta.1"
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 43200
 
