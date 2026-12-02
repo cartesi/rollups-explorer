@@ -22,6 +22,7 @@ import { useLeafStepProof } from "../hooks/useLeafStepProof";
 import { useRefetchOnFinalizedBlock } from "../hooks/useRefetchOnFinalizedBlock";
 import { useTournamentHierarchy } from "../hooks/useTournamentHierarchy";
 import { isBondRefund } from "../lib/bondUtils";
+import { ROLLUPS_NODE_LIST_ITEM_LIMIT } from "../lib/supportedRollupsNode";
 import { getDeletionBlock, isTournamentSettled } from "../lib/prtUtils";
 import { MatchPage } from "../page/MatchPage";
 import { pathBuilder, type MatchParams } from "../routes/routePathBuilder";
@@ -39,7 +40,10 @@ export const MatchContainer: FC<MatchParams> = (params) => {
     });
 
     const matchQuery = useMatch(params);
-    const advancesQuery = useMatchAdvances(params);
+    const advancesQuery = useMatchAdvances({
+        ...params,
+        limit: ROLLUPS_NODE_LIST_ITEM_LIMIT,
+    });
     const subTournamentQuery = useTournaments({
         ...params,
         parentTournamentAddress: params.tournamentAddress,

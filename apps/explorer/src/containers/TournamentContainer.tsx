@@ -20,6 +20,7 @@ import { useAllBondEvents } from "../hooks/useAllBondEvents";
 import { useJoinBonds } from "../hooks/useJoinBonds";
 import { useRefetchOnFinalizedBlock } from "../hooks/useRefetchOnFinalizedBlock";
 import { useTournamentHierarchy } from "../hooks/useTournamentHierarchy";
+import { ROLLUPS_NODE_LIST_ITEM_LIMIT } from "../lib/supportedRollupsNode";
 import { isTournamentSettled } from "../lib/prtUtils";
 import { TournamentPage } from "../page/TournamentPage";
 import { pathBuilder, type TournamentParams } from "../routes/routePathBuilder";
@@ -39,7 +40,10 @@ export const TournamentContainer: FC<TournamentParams> = (params) => {
     const matchesQuery = useMatches(params);
     const matches = matchesQuery.data;
 
-    const commitmentsQuery = useCommitments(params);
+    const commitmentsQuery = useCommitments({
+        ...params,
+        limit: ROLLUPS_NODE_LIST_ITEM_LIMIT,
+    });
     const commitments = commitmentsQuery.data;
 
     const bondEventsQuery = useAllBondEvents({
