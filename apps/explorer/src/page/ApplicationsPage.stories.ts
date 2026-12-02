@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
+import { content } from "../content";
 import { applications } from "../stories/data";
 import { ApplicationsPage } from "./ApplicationsPage";
 
@@ -14,5 +15,12 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
         applications,
+    },
+};
+
+export const FetchError: Story = {
+    args: {
+        applications: [],
+        error: content.global.error.fetchApplications,
     },
 };

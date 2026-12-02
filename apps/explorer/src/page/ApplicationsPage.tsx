@@ -3,12 +3,15 @@ import { Card, Center, Stack, Text } from "@mantine/core";
 import { type FC } from "react";
 import { TbCpu } from "react-icons/tb";
 import { ApplicationList } from "../components/application/ApplicationList";
+import { ListFetchError } from "../components/ListFetchError";
 import PageTitle from "../components/layout/PageTitle";
 import { NextPagination } from "../components/navigation/NextPagination";
 
 type Props = {
     applications: Application[];
     pagination?: Pagination;
+    /** Shown in place of the list when it could not be fetched. */
+    error?: string;
 };
 
 const NoApplications = () => (
@@ -22,15 +25,18 @@ const NoApplications = () => (
 );
 
 export const ApplicationsPage: FC<Props> = (props) => {
-    const { applications, pagination } = props;
+    const { applications, pagination, error } = props;
 
     return (
         <Stack>
             <PageTitle Icon={TbCpu} title="Applications" />
-            {applications.length > 0 && (
+            {error ? (
+                <ListFetchError message={error} />
+            ) : applications.length > 0 ? (
                 <ApplicationList applications={applications} />
+            ) : (
+                <NoApplications />
             )}
-            {applications.length === 0 && <NoApplications />}
             {pagination && <NextPagination pagination={pagination} />}
         </Stack>
     );

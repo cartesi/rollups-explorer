@@ -12,6 +12,8 @@ import {
     Hierarchy,
     type HierarchyConfig,
 } from "../components/navigation/Hierarchy";
+import { content } from "../content";
+import { listErrorMessage } from "../lib/rpcErrors";
 import { EpochPage } from "../page/EpochPage";
 import { pathBuilder } from "../routes/routePathBuilder";
 import { ContainerSkeleton } from "./ContainerSkeleton";
@@ -27,7 +29,11 @@ export type EpochContainerProps = {
 
 export const EpochContainer: FC<EpochContainerProps> = (props) => {
     const { data: epoch, isLoading: isEpochLoading } = useEpoch(props);
-    const { data: inputs, isLoading: isInputsLoading } = useInputs(props);
+    const {
+        data: inputs,
+        isLoading: isInputsLoading,
+        error: inputsError,
+    } = useInputs(props);
     const { data: application, isLoading: isApplicationLoading } =
         useApplication({ application: props.application });
 
@@ -69,6 +75,10 @@ export const EpochContainer: FC<EpochContainerProps> = (props) => {
                     epoch={epoch}
                     application={application}
                     inputs={inputs?.data ?? []}
+                    inputsError={listErrorMessage(
+                        inputsError,
+                        content.global.error.fetchInputs,
+                    )}
                     pagination={inputs?.pagination}
                     tournament={tournament}
                 />
