@@ -54,7 +54,7 @@ const nodeConfig: DbNodeConnectionConfig = {
     isDeletable: false,
     isPreferred: true,
     timestamp: Date.now(),
-    version: "2.0.0-alpha.14",
+    version: "2.0.0-beta.1",
     name: "storybook-mocked-setup",
     type: "system_mock",
     url: "local://in-memory",
