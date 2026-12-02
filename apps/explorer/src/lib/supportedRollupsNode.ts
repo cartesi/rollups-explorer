@@ -14,6 +14,13 @@ const supportedVersionRange = new Range("^2.0.0-alpha.14");
 const fullSupportedRange = validRange(supportedVersionRange.raw)!;
 const minimalVersion = minVersion(supportedVersionRange);
 
+/**
+ * Most items the reference rollups-node returns for one JSON-RPC list method
+ * call (`LIST_ITEM_LIMIT`, v2.0.0-beta.1). A higher `limit` is clamped to it.
+ * This is the node's behaviour, not part of the API spec.
+ */
+export const ROLLUPS_NODE_LIST_ITEM_LIMIT = 2_000;
+
 type CheckNodeVersionReturn =
     | {
           status: "not-valid-semantic-versioning";
