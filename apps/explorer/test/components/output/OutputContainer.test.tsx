@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OutputContainer } from "../../../src/components/output/OutputContainer";
+import { content } from "../../../src/content";
 import { createApplication, render, screen } from "../../test-utils";
 
 const mocks = vi.hoisted(() => ({
@@ -42,7 +43,9 @@ describe("OutputContainer", () => {
             error: new Error("Unavailable"),
         });
         rerender(<OutputContainer application={application} />);
-        expect(screen.getByText("Could not fetch the outputs")).toBeVisible();
+        expect(
+            screen.getByText(content.global.error.fetchOutputs),
+        ).toBeVisible();
 
         mocks.useOutputs.mockReturnValue({
             isLoading: false,

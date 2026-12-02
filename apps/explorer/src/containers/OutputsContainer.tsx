@@ -15,6 +15,8 @@ import {
     buildSearchSort,
     outputSearchUrlQueryName,
 } from "../components/output/lib/outputSearchUtils";
+import { content } from "../content";
+import { listErrorMessage } from "../lib/rpcErrors";
 import { OutputsPage } from "../page/OutputsPage";
 import { pathBuilder } from "../routes/routePathBuilder";
 import { ContainerSkeleton } from "./ContainerSkeleton";
@@ -60,8 +62,6 @@ export const OutputsContainer: FC<OutputsContainerProps> = (props) => {
         application: props.application,
     });
 
-    const hasError = !isNil(applicationError) || !isNil(outputError);
-
     const hierarchyConfig: HierarchyConfig[] = [
         { title: "Home", href: "/" },
         {
@@ -93,7 +93,7 @@ export const OutputsContainer: FC<OutputsContainerProps> = (props) => {
 
             {isNil(application) && loadingApplication ? (
                 <ContainerSkeleton />
-            ) : isNotNil(application) && !hasError ? (
+            ) : isNotNil(application) ? (
                 <OutputsPage
                     application={application}
                     pagination={
@@ -102,6 +102,10 @@ export const OutputsContainer: FC<OutputsContainerProps> = (props) => {
                     outputs={{
                         data: outputs?.data ?? [],
                         isLoading: loadingOutputs,
+                        error: listErrorMessage(
+                            outputError,
+                            content.global.error.fetchOutputs,
+                        ),
                     }}
                     limit={queryParams.limit}
                     filter={queryParams.filter}
@@ -110,11 +114,6 @@ export const OutputsContainer: FC<OutputsContainerProps> = (props) => {
             ) : isNotNil(applicationError) ? (
                 <DisplayContainerError
                     title={`Something went wrong while fetching data for application ${props.application}`}
-                    subtitle="Check your node connection and try again."
-                />
-            ) : isNotNil(outputError) ? (
-                <DisplayContainerError
-                    title={`Something went wrong while fetching the outputs for application ${props.application}`}
                     subtitle="Check your node connection and try again."
                 />
             ) : (
