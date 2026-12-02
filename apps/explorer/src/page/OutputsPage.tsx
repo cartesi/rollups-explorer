@@ -4,6 +4,7 @@ import { Stack } from "@mantine/core";
 import { type FC } from "react";
 import { TbMail } from "react-icons/tb";
 import CenteredText from "../components/CenteredText";
+import { ListFetchError } from "../components/ListFetchError";
 import { QueryPagination } from "../components/QueryPagination";
 import PageTitle from "../components/layout/PageTitle";
 import { OutputCard } from "../components/output/OutputCard";
@@ -21,6 +22,7 @@ type Props = {
     outputs: {
         data: Output[];
         isLoading: boolean;
+        error?: string;
     };
     pagination: Pagination;
     sort?: Sort;
@@ -106,7 +108,9 @@ export const OutputsPage: FC<Props> = ({
                         id={`${application.applicationAddress}-output-list-items`}
                         pt="lg"
                     >
-                        {outputs.isLoading ? (
+                        {outputs.error ? (
+                            <ListFetchError message={outputs.error} />
+                        ) : outputs.isLoading ? (
                             <CenteredText
                                 text="Loading outputs..."
                                 cardProps={{ mt: "xl" }}

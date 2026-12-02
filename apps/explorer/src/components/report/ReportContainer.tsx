@@ -2,6 +2,8 @@ import type { ListReportsParams } from "@cartesi/client";
 import { useReports } from "@cartesi/react";
 import { Card, Center, Text } from "@mantine/core";
 import { useState, type FC } from "react";
+import { content } from "../../content";
+import { ListFetchError } from "../ListFetchError";
 import type { DecoderType } from "../types";
 import { ReportList } from "./ReportList";
 
@@ -31,7 +33,6 @@ export const ReportContainer: FC<ReportContainerProps> = ({
         data: result,
         isLoading,
         error,
-        isError,
     } = useReports({
         application,
         epochIndex,
@@ -51,15 +52,8 @@ export const ReportContainer: FC<ReportContainerProps> = ({
         );
     }
 
-    if (isError) {
-        console.error(error.message);
-        return (
-            <Card>
-                <Center>
-                    <Text c="red">Could not fetch the reports</Text>
-                </Center>
-            </Card>
-        );
+    if (error) {
+        return <ListFetchError message={content.global.error.fetchReports} />;
     }
 
     if (!result || result.data.length === 0) {

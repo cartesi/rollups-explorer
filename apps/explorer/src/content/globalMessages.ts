@@ -15,6 +15,8 @@ export const globalMessages = {
             "The node could not return this page because it is too large. Try a smaller page size.",
         fetchApplications: "Could not fetch the applications.",
         fetchInputs: "Could not fetch the inputs.",
+        fetchOutputs: "Could not fetch the outputs.",
+        fetchReports: "Could not fetch the reports.",
     },
     format: {
         short: "Short format",

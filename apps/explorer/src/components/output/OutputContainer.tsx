@@ -2,6 +2,8 @@ import type { ListOutputsParams } from "@cartesi/client";
 import { useOutputs } from "@cartesi/react";
 import { Card, Center, Text } from "@mantine/core";
 import { useState, type FC } from "react";
+import { content } from "../../content";
+import { ListFetchError } from "../ListFetchError";
 import type { DecoderType } from "../types";
 import { OutputList } from "./OutputList";
 
@@ -33,7 +35,6 @@ export const OutputContainer: FC<OutputContainerProps> = ({
         data: result,
         isLoading,
         error,
-        isError,
     } = useOutputs({
         application,
         epochIndex,
@@ -55,15 +56,8 @@ export const OutputContainer: FC<OutputContainerProps> = ({
         );
     }
 
-    if (isError) {
-        console.error(error.message);
-        return (
-            <Card>
-                <Center>
-                    <Text c="red">Could not fetch the outputs</Text>
-                </Center>
-            </Card>
-        );
+    if (error) {
+        return <ListFetchError message={content.global.error.fetchOutputs} />;
     }
 
     if (!result || result.data.length === 0) {
