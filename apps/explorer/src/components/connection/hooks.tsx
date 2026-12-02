@@ -418,7 +418,7 @@ const defaultVal = {
     isDeletable: false,
     isPreferred: true,
     timestamp: Date.now(),
-    version: "2.0.0-alpha.14",
+    version: "2.0.0-beta.1",
 };
 
 type BuildSystemNodeReturn = {
