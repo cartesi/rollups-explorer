@@ -1,3 +1,10 @@
+import {
+    erc1155BatchPortalAddress,
+    erc1155SinglePortalAddress,
+    erc20PortalAddress,
+    erc721PortalAddress,
+    etherPortalAddress,
+} from "@cartesi/react";
 import { parseUnits } from "viem";
 import { describe, expect, it } from "vitest";
 import {
@@ -38,6 +45,22 @@ describe("refundUtils", () => {
             expect(deposit?.type).toBe(type);
             expect(deposit).toMatchObject({ token, sender: depositor });
         });
+
+        it.each([
+            ["ether", etherPortalAddress, "EtherDeposit"],
+            ["erc20", erc20PortalAddress, "Erc20Deposit"],
+            ["erc721", erc721PortalAddress, "Erc721Deposit"],
+            ["erc1155", erc1155SinglePortalAddress, "Erc1155SingleDeposit"],
+            ["erc1155-batch", erc1155BatchPortalAddress, "Erc1155BatchDeposit"],
+        ] as const)(
+            "should decode an %s deposit sent by the portal the deposit forms use",
+            (kind, portal, type) => {
+                const input = createDepositInput({ kind });
+                input.decodedData!.sender = portal;
+
+                expect(decodeDepositInput(input)?.type).toBe(type);
+            },
+        );
 
         it("should return undefined for an input not sent by a portal", () => {
             const input = createDepositInput();
