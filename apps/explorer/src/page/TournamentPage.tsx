@@ -18,11 +18,6 @@ export interface TournamentPageProps {
     bondEvents?: BondEvent[];
 
     /**
-     * Total bond events of the tournament, as reported by the node.
-     */
-    bondEventsTotal?: number;
-
-    /**
      * Bonds deposited into the tournament and its balance.
      */
     bondPool?: TournamentBondPool;
@@ -66,7 +61,6 @@ export interface TournamentPageProps {
 export const TournamentPage: FC<TournamentPageProps> = (props) => {
     const {
         bondEvents,
-        bondEventsTotal,
         bondPool,
         commitments,
         matches,
@@ -82,7 +76,6 @@ export const TournamentPage: FC<TournamentPageProps> = (props) => {
             <PageTitle Icon={TbTrophyFilled} title="Tournament" />
             <TournamentView
                 bondEvents={bondEvents}
-                bondEventsTotal={bondEventsTotal}
                 matchesTotal={matchesTotal}
                 tab={tab}
                 onTabChange={(next) =>

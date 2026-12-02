@@ -1,5 +1,5 @@
 "use client";
-import type { Pagination } from "@cartesi/client";
+import type { BondEvent, Pagination } from "@cartesi/client";
 import { useBondEvents } from "@cartesi/react";
 import { useSearchParams } from "next/navigation";
 import { isNil, isNotNil } from "ramda";
@@ -15,11 +15,17 @@ import {
     type HierarchyConfig,
 } from "../components/navigation/Hierarchy";
 import { content } from "../content";
-import { useBondEventSummary } from "../hooks/useBondEventSummary";
+import { useAllBondEvents } from "../hooks/useAllBondEvents";
+import { getBondAccounts, getBondTotals } from "../lib/bondUtils";
 import { BondsPage } from "../page/BondsPage";
 import { pathBuilder } from "../routes/routePathBuilder";
 import ContainerStack from "./ContainerStack";
 import DisplayContainerError from "./DisplayContainerError";
+
+const summarize = (events: BondEvent[]) => ({
+    accounts: getBondAccounts(events),
+    totals: getBondTotals(events),
+});
 
 export type BondsContainerProps = {
     application: string;
@@ -44,10 +50,11 @@ export const BondsContainer: FC<BondsContainerProps> = (props) => {
         descending: true,
     });
 
-    const summary = useBondEventSummary({
+    const summary = useAllBondEvents({
         application: props.application,
         epochIndex: queryParams.epochIndex,
-        totalCount: data?.pagination.totalCount,
+        enabled: isNotNil(queryParams.epochIndex),
+        select: summarize,
     });
 
     const fallbackPagination = useRef<Pagination>({

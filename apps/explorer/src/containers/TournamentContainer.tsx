@@ -1,6 +1,5 @@
 "use client";
 import {
-    useBondEvents,
     useCommitment,
     useCommitments,
     useMatch,
@@ -17,6 +16,7 @@ import {
 } from "../components/navigation/Hierarchy";
 import { MatchBreadcrumbSegment } from "../components/navigation/MatchBreadcrumbSegment";
 import { TournamentBreadcrumbSegment } from "../components/navigation/TournamentBreadcrumbSegment";
+import { useAllBondEvents } from "../hooks/useAllBondEvents";
 import { useJoinBonds } from "../hooks/useJoinBonds";
 import { useRefetchOnFinalizedBlock } from "../hooks/useRefetchOnFinalizedBlock";
 import { useTournamentHierarchy } from "../hooks/useTournamentHierarchy";
@@ -42,12 +42,10 @@ export const TournamentContainer: FC<TournamentParams> = (params) => {
     const commitmentsQuery = useCommitments(params);
     const commitments = commitmentsQuery.data;
 
-    const bondEventsQuery = useBondEvents({
+    const bondEventsQuery = useAllBondEvents({
         application: params.application,
         epochIndex: params.epochIndex,
         tournamentAddress: params.tournamentAddress,
-        limit: 10_000,
-        descending: true,
     });
 
     const joinBonds = useJoinBonds(tournament, commitments?.data ?? []);
@@ -172,10 +170,7 @@ export const TournamentContainer: FC<TournamentParams> = (params) => {
             {isLoading && <ContainerSkeleton />}
             {!!tournament && (
                 <TournamentPage
-                    bondEvents={bondEventsQuery.data?.data}
-                    bondEventsTotal={
-                        bondEventsQuery.data?.pagination.totalCount
-                    }
+                    bondEvents={bondEventsQuery.data}
                     matchesTotal={matches?.pagination.totalCount}
                     tab={tab}
                     bondPool={{

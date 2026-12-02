@@ -34,8 +34,11 @@ describe("TournamentView", () => {
     it("should show the details, then matches and bonds tabs with totals", () => {
         render(
             <TournamentView
-                bondEvents={[createBondEvent()]}
-                bondEventsTotal={14}
+                bondEvents={[
+                    createBondEvent({ logIndex: 1n }),
+                    createBondEvent({ logIndex: 2n }),
+                    createBondEvent({ logIndex: 3n }),
+                ]}
                 commitments={[]}
                 matches={[createMatch()]}
                 matchesTotal={4}
@@ -49,7 +52,7 @@ describe("TournamentView", () => {
             screen.getByRole("tab", { name: /Matches\s*4/ }),
         ).toHaveAttribute("aria-selected", "true");
         expect(
-            screen.getByRole("tab", { name: /Bonds\s*14/ }),
+            screen.getByRole("tab", { name: /Bonds\s*3/ }),
         ).toBeInTheDocument();
         expect(
             screen.getByText("Show only eliminated and pending matches"),
@@ -60,7 +63,7 @@ describe("TournamentView", () => {
     it("should count what it was given without node totals", () => {
         render(
             <TournamentView
-                bondEvents={[createBondEvent(), createBondEvent()]}
+                bondEvents={[createBondEvent()]}
                 commitments={[]}
                 matches={[createMatch()]}
                 tournament={createTournament()}
@@ -71,7 +74,7 @@ describe("TournamentView", () => {
             screen.getByRole("tab", { name: /Matches\s*1/ }),
         ).toBeInTheDocument();
         expect(
-            screen.getByRole("tab", { name: /Bonds\s*2/ }),
+            screen.getByRole("tab", { name: /Bonds\s*1/ }),
         ).toBeInTheDocument();
     });
 

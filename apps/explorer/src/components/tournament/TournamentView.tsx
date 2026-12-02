@@ -83,12 +83,6 @@ export interface TournamentViewProps {
     bondEvents?: BondEvent[];
 
     /**
-     * Total bond events of the tournament, as reported by the node. Defaults
-     * to the number of events given.
-     */
-    bondEventsTotal?: number;
-
-    /**
      * Bonds deposited into the tournament and its balance.
      */
     bondPool?: TournamentBondPool;
@@ -138,7 +132,6 @@ export interface TournamentViewProps {
 export const TournamentView: FC<TournamentViewProps> = (props) => {
     const {
         bondEvents = [],
-        bondEventsTotal = bondEvents.length,
         bondPool,
         commitments,
         matches,
@@ -241,7 +234,7 @@ export const TournamentView: FC<TournamentViewProps> = (props) => {
                         leftSection={<TbCoins size={theme.other.smIconSize} />}
                         rightSection={
                             <Badge size="sm" variant="light">
-                                <TweenedNumber value={bondEventsTotal} />
+                                <TweenedNumber value={bondEvents.length} />
                             </Badge>
                         }
                     >

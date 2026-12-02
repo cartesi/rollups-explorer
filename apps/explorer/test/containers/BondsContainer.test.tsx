@@ -7,7 +7,7 @@ import { render, screen } from "../test-utils";
 
 const mocks = vi.hoisted(() => ({
     useBondEvents: vi.fn(),
-    useBondEventSummary: vi.fn(),
+    useAllBondEvents: vi.fn(),
     useSearchParams: vi.fn(),
 }));
 
@@ -15,8 +15,8 @@ vi.mock("@cartesi/react", () => ({
     useBondEvents: mocks.useBondEvents,
 }));
 
-vi.mock("../../src/hooks/useBondEventSummary", () => ({
-    useBondEventSummary: mocks.useBondEventSummary,
+vi.mock("../../src/hooks/useAllBondEvents", () => ({
+    useAllBondEvents: mocks.useAllBondEvents,
 }));
 
 vi.mock("next/navigation", async (importOriginal) => ({
@@ -43,7 +43,7 @@ describe("BondsContainer", () => {
             isLoading: false,
             error: null,
         });
-        mocks.useBondEventSummary.mockReturnValue({
+        mocks.useAllBondEvents.mockReturnValue({
             data: undefined,
             isLoading: false,
         });
@@ -76,11 +76,27 @@ describe("BondsContainer", () => {
         expect(mocks.useBondEvents).toHaveBeenCalledWith(
             expect.objectContaining({ epochIndex: 3n, limit: 10, offset: 20 }),
         );
-        expect(mocks.useBondEventSummary).toHaveBeenCalledWith({
-            application,
-            epochIndex: 3n,
-            totalCount: 42,
-        });
+        expect(mocks.useAllBondEvents).toHaveBeenCalledWith(
+            expect.objectContaining({
+                application,
+                epochIndex: 3n,
+                enabled: true,
+            }),
+        );
+    });
+
+    it("should not summarize without a selected epoch", () => {
+        mocks.useSearchParams.mockReturnValue(new ReadonlyURLSearchParams());
+
+        render(<BondsContainer application={application} />);
+
+        expect(mocks.useAllBondEvents).toHaveBeenCalledWith(
+            expect.objectContaining({
+                application,
+                epochIndex: undefined,
+                enabled: false,
+            }),
+        );
     });
 
     it("should ignore invalid url values", () => {

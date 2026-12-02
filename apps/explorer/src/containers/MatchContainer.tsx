@@ -1,6 +1,5 @@
 "use client";
 import {
-    useBondEvents,
     useCommitment,
     useMatch,
     useMatchAdvances,
@@ -16,6 +15,7 @@ import {
 } from "../components/navigation/Hierarchy";
 import { MatchBreadcrumbSegment } from "../components/navigation/MatchBreadcrumbSegment";
 import { TournamentBreadcrumbSegment } from "../components/navigation/TournamentBreadcrumbSegment";
+import { useAllBondEvents } from "../hooks/useAllBondEvents";
 import { useBlockTimestamps } from "../hooks/useBlockTimestamps";
 import { useJoinBonds } from "../hooks/useJoinBonds";
 import { useLeafStepProof } from "../hooks/useLeafStepProof";
@@ -66,17 +66,15 @@ export const MatchContainer: FC<MatchParams> = (params) => {
         commitmentTwoQuery.data,
     ].filter(isNotNil);
 
-    const bondEventsQuery = useBondEvents({
+    const bondEventsQuery = useAllBondEvents({
         application: params.application,
         epochIndex: params.epochIndex,
         tournamentAddress: params.tournamentAddress,
-        limit: 10_000,
-        descending: true,
     });
     const refunds = useMemo(
         () =>
             new Map(
-                (bondEventsQuery.data?.data ?? [])
+                (bondEventsQuery.data ?? [])
                     .filter(isBondRefund)
                     .map((refund) => [refund.txHash, refund]),
             ),
