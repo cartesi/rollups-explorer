@@ -9,7 +9,10 @@ import { useCallback, useEffect, useState } from "react";
 import { UPDATE_GLOBALS } from "storybook/internal/core-events";
 import { addons, useGlobals } from 'storybook/preview-api';
 import { ConnectionProvider } from "../src/components/connection/ConnectionProvider";
-import type { DbNodeConnectionConfig } from "../src/components/connection/types";
+import type {
+    DbNodeConnectionConfig,
+    Repository,
+} from "../src/components/connection/types";
 import Layout from "../src/components/layout/Layout";
 import { SendProvider } from "../src/components/send/SendProvider";
 import { supportedChains } from "../src/lib/supportedChains";
@@ -60,6 +63,17 @@ const nodeConfig: DbNodeConnectionConfig = {
     url: "local://in-memory",
 }
 
+/** Saved connections for a story, kept in memory instead of IndexedDB. */
+const inMemoryRepository = (
+    connections: DbNodeConnectionConfig[],
+): Repository => ({
+    add: async (conn) =>
+        ({ ...conn, id: Date.now() }) as DbNodeConnectionConfig,
+    remove: async () => true,
+    get: async (id) => connections.find((conn) => conn.id === id) ?? null,
+    list: async () => connections,
+});
+
 const withProviders = (StoryFn: StoryFn, context: StoryContext) => {    
     return (
         <StyleProvider>
@@ -67,6 +81,13 @@ const withProviders = (StoryFn: StoryFn, context: StoryContext) => {
                 <AppConfigProvider value={{cartesiNodeRpcUrl: '', nodeRpcUrl: '', isMockEnabled: true, isDebugEnabled: false}}>
                     <JotaiProvider>
                         <ConnectionProvider
+                            repository={
+                                context.parameters.savedConnections
+                                    ? inMemoryRepository(
+                                          context.parameters.savedConnections,
+                                      )
+                                    : undefined
+                            }
                             systemConnection={
                                 context.parameters.withoutConnection
                                     ? null

@@ -19,6 +19,8 @@ const text = content.connection.welcome;
 type ConnectionWelcomeProps = {
     opened: boolean;
     onClose: () => void;
+    /** Extra guidance shown under the description. */
+    hint?: string;
     /** The connection controls shown in the card. */
     children: ReactNode;
 };
@@ -29,6 +31,7 @@ type ConnectionWelcomeProps = {
 const ConnectionWelcome: FC<ConnectionWelcomeProps> = ({
     opened,
     onClose,
+    hint,
     children,
 }) => {
     const theme = useMantineTheme();
@@ -58,6 +61,7 @@ const ConnectionWelcome: FC<ConnectionWelcomeProps> = ({
                         {text.taglineTxt}
                     </Title>
                     <Text className={classes.text}>{text.descriptionTxt}</Text>
+                    {hint && <Text className={classes.accent}>{hint}</Text>}
                 </Stack>
                 <Paper variant="brand" radius="lg" w="100%" maw={640} p="lg">
                     <Stack gap="md">

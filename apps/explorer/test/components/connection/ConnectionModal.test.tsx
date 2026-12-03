@@ -5,6 +5,7 @@ import { render, screen } from "../../test-utils";
 
 const mocks = vi.hoisted(() => ({
     getSelectedConnection: vi.fn(),
+    listConnections: vi.fn(),
 }));
 
 vi.mock("../../../src/components/connection/hooks", () => ({
@@ -12,6 +13,7 @@ vi.mock("../../../src/components/connection/hooks", () => ({
     useNodeConnection: () => ({
         closeConnectionModal: vi.fn(),
         getSelectedConnection: mocks.getSelectedConnection,
+        listConnections: mocks.listConnections,
     }),
 }));
 
@@ -24,6 +26,7 @@ const text = content.connection.welcome;
 describe("ConnectionModal", () => {
     beforeEach(() => {
         mocks.getSelectedConnection.mockReset();
+        mocks.listConnections.mockReturnValue([]);
     });
 
     it("should welcome the user while no connection is selected", () => {
@@ -39,6 +42,29 @@ describe("ConnectionModal", () => {
         expect(
             screen.queryByText(content.connection.modalTitle),
         ).not.toBeInTheDocument();
+        expect(screen.queryByText(text.selectHintTxt)).not.toBeInTheDocument();
+    });
+
+    it("should hint at the preferred connection when a supported one is saved", () => {
+        mocks.getSelectedConnection.mockReturnValue(null);
+        mocks.listConnections.mockReturnValue([
+            { id: 1, version: "2.0.0-beta.1" },
+        ]);
+
+        render(<ConnectionModal />);
+
+        expect(screen.getByText(text.selectHintTxt)).toBeInTheDocument();
+    });
+
+    it("should not hint when every saved connection is unsupported", () => {
+        mocks.getSelectedConnection.mockReturnValue(null);
+        mocks.listConnections.mockReturnValue([
+            { id: 1, version: "2.0.0-alpha.14" },
+        ]);
+
+        render(<ConnectionModal />);
+
+        expect(screen.queryByText(text.selectHintTxt)).not.toBeInTheDocument();
     });
 
     it("should show the regular modal once a connection is selected", () => {
