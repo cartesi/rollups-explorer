@@ -67,6 +67,11 @@ const reducer: ConnectionReducer = (state, action) => {
             return {
                 ...state,
                 selectedConnection: action.payload.id,
+                // Picking the first connection ends the welcome, so the modal
+                // closes instead of reopening as the regular one.
+                showConnectionModal:
+                    state.showConnectionModal &&
+                    !isNil(state.selectedConnection),
             };
         }
         case "set_system_connection":

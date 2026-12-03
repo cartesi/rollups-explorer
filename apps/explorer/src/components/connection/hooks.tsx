@@ -10,7 +10,7 @@ import {
     ConnectionActionContext,
     ConnectionStateContext,
 } from "./ConnectionContexts";
-import type { ViewControl } from "./ConnectionModal";
+import type { ViewControl } from "./types";
 import { fetchRollupsNodeMeta, sortByTimestampDesc } from "./functions";
 import type IndexedDbRepository from "./indexedDbRepository";
 import type {

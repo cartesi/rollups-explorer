@@ -24,6 +24,7 @@ declare module "@mantine/core" {
         showLabel?: core.SpoilerProps["showLabel"];
     }
     export interface MantineThemeOther {
+        xlgIconSize: number;
         lgIconSize: number;
         mdIconSize: number;
         smIconSize: number;

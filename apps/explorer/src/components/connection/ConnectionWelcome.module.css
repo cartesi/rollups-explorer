@@ -1,0 +1,18 @@
+.content {
+    background: var(--cartesi-black);
+
+    & .eyebrow {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: var(--cartesi-tracking-eyebrow);
+        color: var(--cartesi-white);
+    }
+
+    & .text {
+        color: var(--cartesi-white);
+    }
+
+    & .accent {
+        color: var(--cartesi-cyan);
+    }
+}

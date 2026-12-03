@@ -10,11 +10,11 @@ import {
     initState,
     type ConnectionState,
 } from "./ConnectionContexts";
-import ConnectionModal, { type ViewControl } from "./ConnectionModal";
+import ConnectionModal from "./ConnectionModal";
 import { useCheckNodeConnection } from "./hooks";
 import IndexedDbRepository from "./indexedDbRepository";
 import reducer from "./reducer";
-import type { DbNodeConnectionConfig, Repository } from "./types";
+import type { DbNodeConnectionConfig, Repository, ViewControl } from "./types";
 
 const indexedDbRepository = new IndexedDbRepository();
 

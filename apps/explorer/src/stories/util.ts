@@ -4,7 +4,7 @@ import type {
     Tournament,
     WinnerCommitment,
 } from "@cartesi/client";
-import { HttpResponse } from "msw";
+import { http, HttpResponse } from "msw";
 import {
     concat,
     encodeAbiParameters,
@@ -265,6 +265,25 @@ export const createMethodNotFoundResponse = (body: GenericJSONRPCRequest) =>
         jsonrpc: "2.0",
         id: body.id,
         error: { code: -32601, message: "Method not found" },
+    });
+
+/**
+ * Mock a JSON-RPC endpoint that answers the given methods with fixed results
+ * and any other method with "method not found".
+ */
+export const createRpcHandler = (
+    url: string,
+    results: Record<string, unknown>,
+) =>
+    http.post(url, async ({ request }) => {
+        const body = (await request.json()) as GenericJSONRPCRequest;
+        return body.method in results
+            ? HttpResponse.json({
+                  jsonrpc: "2.0",
+                  id: body.id,
+                  result: results[body.method],
+              })
+            : createMethodNotFoundResponse(body);
     });
 
 export const getMockResponse = (body: GenericJSONRPCRequest) => {

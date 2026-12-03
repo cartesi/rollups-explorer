@@ -62,27 +62,32 @@ const nodeConfig: DbNodeConnectionConfig = {
 
 const withProviders = (StoryFn: StoryFn, context: StoryContext) => {    
     return (
-        <StyleProvider>            
+        <StyleProvider>
+            <ColorSchemeWrapper context={context}>
                 <AppConfigProvider value={{cartesiNodeRpcUrl: '', nodeRpcUrl: '', isMockEnabled: true, isDebugEnabled: false}}>
                     <JotaiProvider>
                         <ConnectionProvider
-                            systemConnection={{
-                                ...nodeConfig,
-                                type:
-                                    context.parameters.connectionType ??
-                                    nodeConfig.type,
-                            }}
+                            systemConnection={
+                                context.parameters.withoutConnection
+                                    ? null
+                                    : {
+                                          ...nodeConfig,
+                                          type:
+                                              context.parameters
+                                                  .connectionType ??
+                                              nodeConfig.type,
+                                      }
+                            }
                         >
                             <DataProvider>
                                 <SendProvider>
-                                    <ColorSchemeWrapper context={context}>
                                     {StoryFn(context.args, context)}
-                                    </ColorSchemeWrapper>
                                 </SendProvider>
                             </DataProvider>
                         </ConnectionProvider>
                     </JotaiProvider>
                 </AppConfigProvider>
+            </ColorSchemeWrapper>
         </StyleProvider>
     )
 }

@@ -5,6 +5,9 @@ export type ConnectionNetworkStatus =
     | "success"
     | "noop";
 
+/** Whether the connection modal lists the saved connections or creates one. */
+export type ViewControl = "manage" | "create";
+
 type ConfigType = "system" | "system_mock" | "user";
 
 export interface NodeConnectionConfig {

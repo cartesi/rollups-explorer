@@ -14,6 +14,7 @@ import {
     Indicator,
     mergeMantineTheme,
     Pagination,
+    Paper,
     parseThemeColor,
     Select,
     Spoiler,
@@ -114,6 +115,7 @@ const customTheme = createTheme({
     },
     variantColorResolver,
     other: {
+        xlgIconSize: 56,
         lgIconSize: 40,
         mdIconSize: 24,
         smIconSize: 18,
@@ -142,6 +144,11 @@ const customTheme = createTheme({
             },
             classNames: {
                 root: classes.button,
+            },
+        }),
+        Paper: Paper.extend({
+            classNames: {
+                root: classes.paper,
             },
         }),
         Title: Title.extend({
