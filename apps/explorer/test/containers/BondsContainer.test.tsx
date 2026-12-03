@@ -8,6 +8,7 @@ import { render, screen } from "../test-utils";
 const mocks = vi.hoisted(() => ({
     useBondEvents: vi.fn(),
     useAllBondEvents: vi.fn(),
+    refetchSummary: vi.fn(),
     useSearchParams: vi.fn(),
 }));
 
@@ -46,7 +47,9 @@ describe("BondsContainer", () => {
         mocks.useAllBondEvents.mockReturnValue({
             data: undefined,
             isLoading: false,
+            refetch: mocks.refetchSummary,
         });
+        mocks.refetchSummary.mockReset();
     });
 
     it("should request one page of every epoch by default", () => {
@@ -97,6 +100,52 @@ describe("BondsContainer", () => {
                 enabled: false,
             }),
         );
+    });
+
+    it("should refresh the summary when the epoch's total changes", () => {
+        mocks.useSearchParams.mockReturnValue(
+            new ReadonlyURLSearchParams("epoch=3"),
+        );
+        const { rerender } = render(
+            <BondsContainer application={application} />,
+        );
+        expect(mocks.refetchSummary).not.toHaveBeenCalled();
+
+        mocks.useBondEvents.mockReturnValue({
+            data: {
+                data: [createBondEvent()],
+                pagination: { ...pagination, totalCount: 43 },
+            },
+            isLoading: false,
+            error: null,
+        });
+        rerender(<BondsContainer application={application} />);
+
+        expect(mocks.refetchSummary).toHaveBeenCalledTimes(1);
+    });
+
+    it("should not refresh the summary when the epoch changes", () => {
+        mocks.useSearchParams.mockReturnValue(
+            new ReadonlyURLSearchParams("epoch=3"),
+        );
+        const { rerender } = render(
+            <BondsContainer application={application} />,
+        );
+
+        mocks.useSearchParams.mockReturnValue(
+            new ReadonlyURLSearchParams("epoch=4"),
+        );
+        mocks.useBondEvents.mockReturnValue({
+            data: {
+                data: [createBondEvent()],
+                pagination: { ...pagination, totalCount: 7 },
+            },
+            isLoading: false,
+            error: null,
+        });
+        rerender(<BondsContainer application={application} />);
+
+        expect(mocks.refetchSummary).not.toHaveBeenCalled();
     });
 
     it("should ignore invalid url values", () => {
