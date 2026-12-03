@@ -40,6 +40,9 @@ describe("ConnectionModal", () => {
         ).toHaveAttribute("href", text.learnMoreUrl);
         expect(screen.getByTestId("connection-panel")).toBeInTheDocument();
         expect(
+            screen.getByRole("dialog", { name: text.eyebrowTxt }),
+        ).toBeInTheDocument();
+        expect(
             screen.queryByText(content.connection.modalTitle),
         ).not.toBeInTheDocument();
         expect(screen.queryByText(text.selectHintTxt)).not.toBeInTheDocument();
