@@ -1,7 +1,8 @@
 import { Flex, Group, Select, TextInput } from "@mantine/core";
 import { useEffect, useState, type FC } from "react";
-import { TbArrowsUpDown, TbCaretDownFilled, TbHash } from "react-icons/tb";
+import { TbArrowsUpDown, TbHash } from "react-icons/tb";
 import { useIsSmallDevice } from "../../hooks/useIsSmallDevice";
+import { PageSizeSelect } from "../PageSizeSelect";
 import {
     withdrawalSearchLimits,
     type WithdrawalSearchLimit,
@@ -12,11 +13,6 @@ const sortOptions = [
     { value: "desc", label: "Descending" },
     { value: "asc", label: "Ascending" },
 ] as const;
-
-const itemsPerPageOptions = withdrawalSearchLimits.map((limit) => ({
-    value: limit.toString(),
-    label: `Show ${limit} items per page`,
-}));
 
 type WithdrawalSearchProps = {
     accountIndex?: bigint;
@@ -78,21 +74,10 @@ export const WithdrawalSearch: FC<WithdrawalSearchProps> = ({
                 />
             </Group>
             <Group justify={isSmallDevice ? "flex-end" : "center"}>
-                <Select
-                    allowDeselect={false}
-                    aria-label="Quantity of items per page"
-                    data={itemsPerPageOptions}
-                    rightSection={<TbCaretDownFilled />}
-                    value={limit.toString()}
-                    w="13rem"
-                    onChange={(value) => {
-                        const selectedLimit = withdrawalSearchLimits.find(
-                            (allowedLimit) => allowedLimit.toString() === value,
-                        );
-                        onLimitChange(
-                            selectedLimit ?? withdrawalSearchLimits[0],
-                        );
-                    }}
+                <PageSizeSelect
+                    limits={withdrawalSearchLimits}
+                    value={limit}
+                    onChange={onLimitChange}
                 />
             </Group>
         </Flex>

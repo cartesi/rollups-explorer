@@ -5,9 +5,14 @@ import {
     useInputs,
     useTournament,
 } from "@cartesi/react";
-import { notFound } from "next/navigation";
+import { notFound, useSearchParams } from "next/navigation";
 import { isNotNil } from "ramda";
-import { type FC } from "react";
+import type { FC } from "react";
+import {
+    buildInputSearchLimit,
+    buildInputSearchOffset,
+    inputSearchUrlQueryName,
+} from "../components/input/lib/inputSearchUtils";
 import {
     Hierarchy,
     type HierarchyConfig,
@@ -22,18 +27,22 @@ import ContainerStack from "./ContainerStack";
 export type EpochContainerProps = {
     application: string;
     epochIndex: bigint;
-    descending?: boolean;
-    limit?: number;
-    offset?: number;
 };
 
 export const EpochContainer: FC<EpochContainerProps> = (props) => {
+    const searchParams = useSearchParams();
+    const limit = buildInputSearchLimit(
+        searchParams.get(inputSearchUrlQueryName.limitValue),
+    );
+    const offset = buildInputSearchOffset(
+        searchParams.get(inputSearchUrlQueryName.offsetValue),
+    );
     const { data: epoch, isLoading: isEpochLoading } = useEpoch(props);
     const {
         data: inputs,
         isLoading: isInputsLoading,
         error: inputsError,
-    } = useInputs(props);
+    } = useInputs({ ...props, descending: true, limit, offset });
     const { data: application, isLoading: isApplicationLoading } =
         useApplication({ application: props.application });
 
@@ -75,6 +84,7 @@ export const EpochContainer: FC<EpochContainerProps> = (props) => {
                     epoch={epoch}
                     application={application}
                     inputs={inputs?.data ?? []}
+                    limit={limit}
                     inputsError={listErrorMessage(
                         inputsError,
                         content.global.error.fetchInputs,

@@ -2,8 +2,9 @@ import type { OutputType } from "@cartesi/client";
 import { Flex, Group, Select } from "@mantine/core";
 import { isNotNilOrEmpty } from "ramda-adjunct";
 import { type FC } from "react";
-import { TbArrowsUpDown, TbCaretDownFilled, TbFilter2 } from "react-icons/tb";
+import { TbArrowsUpDown, TbFilter2 } from "react-icons/tb";
 import { useIsSmallDevice } from "../../hooks/useIsSmallDevice";
+import { PageSizeSelect } from "../PageSizeSelect";
 
 type ByOutputType = { key: "outputType"; value: OutputType };
 
@@ -31,11 +32,6 @@ const outputTypeOptions = [
 export const limits = [10, 30, 50] as const;
 
 export type Limits = (typeof limits)[number];
-
-const itemsPerPageOptions = limits.map((limit) => ({
-    value: limit.toString(),
-    label: `Show ${limit} items per page`,
-}));
 
 export interface OutputSearchProps {
     filter: Filter;
@@ -100,21 +96,10 @@ export const OutputSearch: FC<OutputSearchProps> = ({
                 />
             </Group>
             <Group justify={isSmallDevice ? "flex-end" : "center"}>
-                <Select
-                    allowDeselect={false}
-                    aria-label="Quantity of items per page"
-                    w="13rem"
-                    data={itemsPerPageOptions}
-                    rightSection={<TbCaretDownFilled />}
-                    defaultValue={limit.toString()}
-                    onChange={(value) => {
-                        const newLimit = parseInt(
-                            value ?? limits[0].toString(),
-                            10,
-                        ) as Limits;
-
-                        onLimitChange(newLimit);
-                    }}
+                <PageSizeSelect
+                    limits={limits}
+                    value={limit}
+                    onChange={onLimitChange}
                 />
             </Group>
         </Flex>

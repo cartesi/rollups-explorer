@@ -6,11 +6,13 @@ import { EpochPage } from "../../src/page/EpochPage";
 import { applications } from "../../src/stories/data";
 import { createDepositInput } from "../../src/stories/deposits";
 import { createTournament } from "../../src/stories/prt";
-import { createApplication, render, screen } from "../test-utils";
+import { createApplication, fireEvent, render, screen } from "../test-utils";
+
+const push = vi.hoisted(() => vi.fn());
 
 vi.mock("next/navigation", () => ({
     usePathname: () => "/apps/app/epochs/3",
-    useRouter: () => ({ push: vi.fn() }),
+    useRouter: () => ({ push }),
     useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -46,6 +48,7 @@ describe("EpochPage", () => {
     it("should show the inputs error in place of the input list", () => {
         render(
             <EpochPage
+                limit={50}
                 application={application}
                 epoch={epoch}
                 inputs={[]}
@@ -59,9 +62,36 @@ describe("EpochPage", () => {
         expect(screen.queryByText("no inputs.")).not.toBeInTheDocument();
     });
 
+    it("should change the page size and go back to the first page", () => {
+        render(
+            <EpochPage
+                application={application}
+                epoch={epoch}
+                inputs={[]}
+                limit={50}
+            />,
+        );
+
+        fireEvent.click(
+            screen.getByRole("textbox", {
+                name: content.global.pageSize.ariaLabel,
+            }),
+        );
+        fireEvent.click(
+            screen.getByRole("option", {
+                name: content.global.pageSize.optionTxt(10),
+            }),
+        );
+
+        expect(push).toHaveBeenCalledWith("/apps/app/epochs/3?lv=10&offset=0", {
+            scroll: false,
+        });
+    });
+
     it("should flag the epoch as disputed while root matches are active", () => {
         render(
             <EpochPage
+                limit={50}
                 application={application}
                 epoch={epoch}
                 inputs={[]}
@@ -83,6 +113,7 @@ describe("EpochPage", () => {
     it("should not flag the epoch once the root tournament has no matches", () => {
         render(
             <EpochPage
+                limit={50}
                 application={application}
                 epoch={epoch}
                 inputs={[]}
@@ -98,6 +129,7 @@ describe("EpochPage", () => {
     it("should offer the refund on deposits of a foreclosed application", () => {
         render(
             <EpochPage
+                limit={50}
                 application={foreclosed}
                 epoch={{ ...epoch, status: "CLAIM_FORECLOSED" }}
                 inputs={[createDepositInput({ epochIndex: epoch.index })]}
@@ -110,6 +142,7 @@ describe("EpochPage", () => {
     it("should not offer the refund on an epoch accepted before foreclosure", () => {
         render(
             <EpochPage
+                limit={50}
                 application={foreclosed}
                 epoch={{ ...epoch, status: "CLAIM_ACCEPTED" }}
                 inputs={[createDepositInput({ epochIndex: epoch.index })]}
@@ -123,6 +156,7 @@ describe("EpochPage", () => {
     it("should not mention refunds for an application that is not foreclosed", () => {
         render(
             <EpochPage
+                limit={50}
                 application={application}
                 epoch={epoch}
                 inputs={[createDepositInput({ epochIndex: epoch.index })]}

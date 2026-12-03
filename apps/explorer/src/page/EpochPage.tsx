@@ -24,10 +24,17 @@ import { isAddress } from "viem";
 import { CycleRangeFormatted } from "../components/CycleRangeFormatted";
 import { useEpochStatusColor } from "../components/epoch/useEpochStatusColor";
 import { InputList } from "../components/input/InputList";
+import {
+    inputSearchLimits,
+    inputSearchUrlQueryName,
+    type InputSearchLimit,
+} from "../components/input/lib/inputSearchUtils";
 import { ListFetchError } from "../components/ListFetchError";
+import { PageSizeSelect } from "../components/PageSizeSelect";
 import { isRefundableEpoch } from "../components/refund/lib/refundUtils";
 import PageTitle from "../components/layout/PageTitle";
 import { NextPagination } from "../components/navigation/NextPagination";
+import useUpdateQueryString from "../hooks/useUpdateQueryString";
 import { getTournamentCycleRange } from "../lib/prtUtils";
 
 type Props = {
@@ -36,6 +43,8 @@ type Props = {
     inputs: Input[];
     /** Shown in place of the inputs when they could not be fetched. */
     inputsError?: string;
+    /** Inputs per page, from the URL. */
+    limit: InputSearchLimit;
     pagination?: Pagination;
     tournament?: Tournament;
 };
@@ -54,11 +63,13 @@ export const EpochPage: FC<Props> = ({
     epoch,
     inputs,
     inputsError,
+    limit,
     pagination,
     application,
     tournament,
 }) => {
     const theme = useMantineTheme();
+    const [updateUrlQueryString] = useUpdateQueryString();
     const epochStatusColor = useEpochStatusColor(epoch);
     const tournamentAddress = epoch.tournamentAddress;
     const tournamentUrl = isAddress(tournamentAddress ?? "0x")
@@ -116,9 +127,27 @@ export const EpochPage: FC<Props> = ({
                 )}
             </Activity>
 
-            <Group gap="xs">
-                <TbInbox size={theme.other.mdIconSize} />
-                <Title order={3}>Inputs</Title>
+            <Group justify="space-between">
+                <Group gap="xs">
+                    <TbInbox size={theme.other.mdIconSize} />
+                    <Title order={3}>Inputs</Title>
+                </Group>
+                <PageSizeSelect
+                    limits={inputSearchLimits}
+                    value={limit}
+                    onChange={(value) =>
+                        updateUrlQueryString([
+                            {
+                                name: inputSearchUrlQueryName.limitValue,
+                                value: value.toString(),
+                            },
+                            {
+                                name: inputSearchUrlQueryName.offsetValue,
+                                value: "0",
+                            },
+                        ])
+                    }
+                />
             </Group>
             {inputsError && <ListFetchError message={inputsError} />}
             {!inputsError && inputs.length > 0 && (
