@@ -146,30 +146,9 @@ export const ConnectionProvider: FC<ConnectionProviderProps> = ({
         if (!state.fetching && state.selectedConnection === null) {
             const hasConnections =
                 !isEmpty(state.connections) || isNotNil(state.systemConnection);
-            const config = hasConnections
-                ? {
-                      action: "manage",
-                      message:
-                          "Select a connection. Mark as preferred to skip this step.",
-                      title: "Connections",
-                  }
-                : {
-                      message: "Create your first connection.",
-                      title: "Connection is required!",
-                      action: "create",
-                  };
 
-            notifications.show({
-                id: config.action,
-                color: "blue",
-                message: config.message,
-                title: config.title,
-            });
-
-            dispatch({
-                type: "open_modal",
-                payload: config.action as ViewControl,
-            });
+            const mode: ViewControl = hasConnections ? "manage" : "create";
+            dispatch({ type: "open_modal", payload: mode });
         }
     }, [
         state.fetching,
