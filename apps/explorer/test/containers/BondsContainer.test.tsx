@@ -1,4 +1,5 @@
 import { ReadonlyURLSearchParams } from "next/navigation";
+import { isNil } from "ramda";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BondsContainer } from "../../src/containers/BondsContainer";
 import type { BondsPageProps } from "../../src/page/BondsPage";
@@ -36,6 +37,11 @@ vi.mock("../../src/page/BondsPage", () => ({
 
 const application = "0x1234567890abcdef1234567890abcdef12345678";
 const pagination = { limit: 10, offset: 20, totalCount: 42 };
+const summaryOf = (count: number) => ({
+    accounts: [],
+    totals: { refunded: 0n, paid: 0n, burned: 0n },
+    count,
+});
 
 describe("BondsContainer", () => {
     beforeEach(() => {
@@ -102,51 +108,56 @@ describe("BondsContainer", () => {
         );
     });
 
-    it("should refresh the summary when the epoch's total changes", () => {
-        mocks.useSearchParams.mockReturnValue(
-            new ReadonlyURLSearchParams("epoch=3"),
-        );
-        const { rerender } = render(
-            <BondsContainer application={application} />,
-        );
-        expect(mocks.refetchSummary).not.toHaveBeenCalled();
+    it.each([
+        {
+            listTotal: 42,
+            summaryCount: 41,
+            refetches: 1,
+            outcome: "refetch the summary",
+        },
+        {
+            listTotal: 42,
+            summaryCount: 42,
+            refetches: 0,
+            outcome: "keep the summary",
+        },
+        {
+            listTotal: 42,
+            summaryCount: 43,
+            refetches: 0,
+            outcome: "keep the summary",
+        },
+        {
+            listTotal: 42,
+            summaryCount: undefined,
+            refetches: 0,
+            outcome: "keep the summary",
+        },
+    ])(
+        "should $outcome when the list counts $listTotal and the summary $summaryCount",
+        ({ listTotal, summaryCount, refetches }) => {
+            mocks.useSearchParams.mockReturnValue(
+                new ReadonlyURLSearchParams("epoch=3"),
+            );
+            mocks.useBondEvents.mockReturnValue({
+                data: {
+                    data: [createBondEvent()],
+                    pagination: { ...pagination, totalCount: listTotal },
+                },
+                isLoading: false,
+                error: null,
+            });
+            mocks.useAllBondEvents.mockReturnValue({
+                data: isNil(summaryCount) ? undefined : summaryOf(summaryCount),
+                isLoading: false,
+                refetch: mocks.refetchSummary,
+            });
 
-        mocks.useBondEvents.mockReturnValue({
-            data: {
-                data: [createBondEvent()],
-                pagination: { ...pagination, totalCount: 43 },
-            },
-            isLoading: false,
-            error: null,
-        });
-        rerender(<BondsContainer application={application} />);
+            render(<BondsContainer application={application} />);
 
-        expect(mocks.refetchSummary).toHaveBeenCalledTimes(1);
-    });
-
-    it("should not refresh the summary when the epoch changes", () => {
-        mocks.useSearchParams.mockReturnValue(
-            new ReadonlyURLSearchParams("epoch=3"),
-        );
-        const { rerender } = render(
-            <BondsContainer application={application} />,
-        );
-
-        mocks.useSearchParams.mockReturnValue(
-            new ReadonlyURLSearchParams("epoch=4"),
-        );
-        mocks.useBondEvents.mockReturnValue({
-            data: {
-                data: [createBondEvent()],
-                pagination: { ...pagination, totalCount: 7 },
-            },
-            isLoading: false,
-            error: null,
-        });
-        rerender(<BondsContainer application={application} />);
-
-        expect(mocks.refetchSummary).not.toHaveBeenCalled();
-    });
+            expect(mocks.refetchSummary).toHaveBeenCalledTimes(refetches);
+        },
+    );
 
     it("should ignore invalid url values", () => {
         mocks.useSearchParams.mockReturnValue(
