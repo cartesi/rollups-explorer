@@ -1,8 +1,7 @@
 "use client";
 import { createContext, type ActionDispatch } from "react";
-import type { ViewControl } from "./ConnectionModal";
 import IndexedDbRepository from "./indexedDbRepository";
-import type { DbNodeConnectionConfig, Repository } from "./types";
+import type { DbNodeConnectionConfig, Repository, ViewControl } from "./types";
 
 // Actions
 type CloseModal = { type: "close_modal" };

@@ -34,3 +34,18 @@
         --mantine-color-cartesi-text: var(--mantine-primary-color-contrast);
     }
 }
+
+.paper {
+    &:where([data-variant="brand"]) {
+        --mantine-color-dimmed: light-dark(
+            var(--mantine-color-gray-7),
+            var(--mantine-color-dark-0)
+        );
+        background: light-dark(
+            var(--mantine-color-white),
+            var(--mantine-color-dark-6)
+        );
+        border: var(--cartesi-hairline) solid
+            var(--mantine-color-cartesi-filled);
+    }
+}
