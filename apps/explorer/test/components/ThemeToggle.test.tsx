@@ -1,6 +1,7 @@
 import { useMantineColorScheme } from "@mantine/core";
 import { describe, expect, it, vi } from "vitest";
 import { ThemeToggle } from "../../src/components/ThemeToggle";
+import { content } from "../../src/content";
 import { fireEvent, render, screen } from "../test-utils";
 
 vi.mock("@mantine/core", async () => {
@@ -16,29 +17,38 @@ const mockUseMantineColorScheme = vi.mocked(useMantineColorScheme, {
     partial: true,
 });
 
+const text = content.global.colorScheme;
+
 describe("ThemeToggle component", () => {
-    it("should toggle theme when changed", () => {
-        const toggle = vi.fn();
+    it("should select the current color scheme", () => {
         mockUseMantineColorScheme.mockReturnValue({
-            colorScheme: "light",
-            toggleColorScheme: toggle,
+            colorScheme: "auto",
+            setColorScheme: vi.fn(),
         });
 
         render(<ThemeToggle />);
 
-        fireEvent.click(screen.getByText("Light Mode"));
-        expect(toggle).toHaveBeenCalled();
+        expect(screen.getByRole("radio", { name: text.auto })).toBeChecked();
+        expect(
+            screen.getByRole("radio", { name: text.dark }),
+        ).not.toBeChecked();
     });
 
-    it("should be checked when color scheme is dark", () => {
+    it.each([
+        [text.light, "light"],
+        [text.dark, "dark"],
+        [text.auto, "auto"],
+    ])("should set the scheme when %s is picked", (name, scheme) => {
+        const setColorScheme = vi.fn();
+        const current = scheme === "light" ? "dark" : "light";
         mockUseMantineColorScheme.mockReturnValue({
-            colorScheme: "dark",
-            toggleColorScheme: vi.fn(),
+            colorScheme: current,
+            setColorScheme,
         });
 
         render(<ThemeToggle />);
 
-        expect(screen.getByText("Dark Mode")).toBeInTheDocument();
-        expect(screen.getByText("on")).toBeVisible();
+        fireEvent.click(screen.getByRole("radio", { name }));
+        expect(setColorScheme).toHaveBeenCalledWith(scheme);
     });
 });

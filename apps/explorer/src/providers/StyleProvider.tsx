@@ -6,6 +6,7 @@ import theme, { cssVariablesResolver } from "./theme";
 export const StyleProvider: FC<PropsWithChildren> = ({ children }) => {
     return (
         <MantineProvider
+            defaultColorScheme="auto"
             theme={theme}
             cssVariablesResolver={cssVariablesResolver}
         >

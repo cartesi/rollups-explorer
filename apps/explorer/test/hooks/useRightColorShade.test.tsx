@@ -1,5 +1,5 @@
 import {
-    useMantineColorScheme,
+    useComputedColorScheme,
     useMantineTheme,
     type MantinePrimaryShade,
 } from "@mantine/core";
@@ -14,21 +14,17 @@ vi.mock("@mantine/core", async () => {
     return {
         ...actual,
         useMantineTheme: vi.fn(),
-        useMantineColorScheme: vi.fn(),
+        useComputedColorScheme: vi.fn(),
     };
 });
 
 const mockUseMantineTheme = vi.mocked(useMantineTheme);
-const mockUseMantineColorScheme = vi.mocked(useMantineColorScheme, {
-    partial: true,
-});
+const mockUseComputedColorScheme = vi.mocked(useComputedColorScheme);
 
 describe("useRightColorShade", () => {
     it("should return the light shade color when colorScheme is light", () => {
         mockUseMantineTheme.mockReturnValue(theme);
-        mockUseMantineColorScheme.mockReturnValue({
-            colorScheme: "light",
-        });
+        mockUseComputedColorScheme.mockReturnValue("light");
 
         const { result } = renderHook(() => useRightColorShade("blue"));
 
@@ -36,11 +32,9 @@ describe("useRightColorShade", () => {
         expect(result.current).toBe(theme.colors.blue[lightShade]);
     });
 
-    it("should return the dark shade color when colorScheme is dark", () => {
+    it("should return the dark shade color when the shown scheme is dark, also when following the system", () => {
         mockUseMantineTheme.mockReturnValue(theme);
-        mockUseMantineColorScheme.mockReturnValue({
-            colorScheme: "dark",
-        });
+        mockUseComputedColorScheme.mockReturnValue("dark");
 
         const { result } = renderHook(() => useRightColorShade("blue"));
 
@@ -48,23 +42,9 @@ describe("useRightColorShade", () => {
         expect(result.current).toBe(theme.colors.blue[darkShade]);
     });
 
-    it("should treat auto colorScheme as light", () => {
-        mockUseMantineTheme.mockReturnValue(theme);
-        mockUseMantineColorScheme.mockReturnValue({
-            colorScheme: "auto",
-        });
-
-        const { result } = renderHook(() => useRightColorShade("blue"));
-
-        const lightShade = (theme.primaryShade as MantinePrimaryShade).light;
-        expect(result.current).toBe(theme.colors.blue[lightShade]);
-    });
-
     it("should fall back to gray when requested color is not in theme", () => {
         mockUseMantineTheme.mockReturnValue(theme);
-        mockUseMantineColorScheme.mockReturnValue({
-            colorScheme: "light",
-        });
+        mockUseComputedColorScheme.mockReturnValue("light");
 
         const { result } = renderHook(() =>
             useRightColorShade("nonexistent-color"),
