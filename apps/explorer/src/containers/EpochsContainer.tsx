@@ -1,10 +1,12 @@
 "use client";
 import { useEpochs } from "@cartesi/react";
+import { useSearchParams } from "next/navigation";
 import type { FC } from "react";
 import {
     Hierarchy,
     type HierarchyConfig,
 } from "../components/navigation/Hierarchy";
+import { buildSearchOffset } from "../lib/searchUtils";
 import { EpochsPage } from "../page/EpochsPage";
 import { pathBuilder } from "../routes/routePathBuilder";
 import { ContainerSkeleton } from "./ContainerSkeleton";
@@ -13,13 +15,20 @@ import DisplayContainerError from "./DisplayContainerError";
 
 export type EpochsContainerProps = {
     application: string;
-    descending?: boolean;
-    limit?: number;
-    offset?: number;
 };
 
 export const EpochsContainer: FC<EpochsContainerProps> = (props) => {
-    const { isLoading, data, error: epochsError } = useEpochs(props);
+    const searchParams = useSearchParams();
+    const offset = buildSearchOffset(searchParams.get("offset"));
+    const {
+        isLoading,
+        data,
+        error: epochsError,
+    } = useEpochs({
+        application: props.application,
+        descending: true,
+        offset,
+    });
     const hierarchyConfig: HierarchyConfig[] = [
         { title: "Home", href: "/" },
         {
