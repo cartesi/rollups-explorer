@@ -25,6 +25,7 @@ import DisplayContainerError from "./DisplayContainerError";
 const summarize = (events: BondEvent[]) => ({
     accounts: getBondAccounts(events),
     totals: getBondTotals(events),
+    count: events.length,
 });
 
 export type BondsContainerProps = {
@@ -58,19 +59,14 @@ export const BondsContainer: FC<BondsContainerProps> = (props) => {
     });
 
     // The summary reads every event of the epoch once, so it is refreshed when
-    // the paged list reports a different total for the same epoch.
+    // the paged list counts more events than the summary read.
     const totalCount = data?.pagination.totalCount;
-    const lastTotal = useRef<{ epochIndex: bigint; totalCount: number }>(null);
+    const summaryCount = summary.data?.count;
     const { refetch: refetchSummary } = summary;
     useEffect(() => {
-        const { epochIndex } = queryParams;
-        if (isNil(totalCount) || isNil(epochIndex)) return;
-        const last = lastTotal.current;
-        lastTotal.current = { epochIndex, totalCount };
-        if (last?.epochIndex === epochIndex && last.totalCount !== totalCount) {
-            refetchSummary();
-        }
-    }, [totalCount, queryParams, refetchSummary]);
+        if (isNil(totalCount) || isNil(summaryCount)) return;
+        if (totalCount > summaryCount) refetchSummary();
+    }, [totalCount, summaryCount, refetchSummary]);
 
     const fallbackPagination = useRef<Pagination>({
         limit: queryParams.limit,
