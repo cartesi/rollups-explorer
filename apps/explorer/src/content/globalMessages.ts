@@ -36,6 +36,10 @@ export const globalMessages = {
     application: {
         address: "Application Address",
     },
+    pageSize: {
+        ariaLabel: "Quantity of items per page",
+        optionTxt: (limit: number) => `Show ${limit} items per page`,
+    },
     toTxt: "to",
     summary: {
         showMoreTxt: (count: number) => `Show ${count} more counters`,

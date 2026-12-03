@@ -21,6 +21,7 @@ const meta = {
     title: "Pages/Epoch Details",
     component: EpochPage,
     tags: ["autodocs"],
+    args: { limit: 50 },
 } satisfies Meta<typeof EpochPage>;
 
 export default meta;
