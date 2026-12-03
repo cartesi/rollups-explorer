@@ -1,5 +1,5 @@
 import {
-    useMantineColorScheme,
+    useComputedColorScheme,
     useMantineTheme,
     type MantineColor,
     type MantinePrimaryShade,
@@ -23,9 +23,7 @@ const getCorrectShade = (
  */
 const useRightColorShade = (color: MantineColor) => {
     const theme = useMantineTheme();
-    const { colorScheme } = useMantineColorScheme();
-    const scheme =
-        colorScheme === "auto" || colorScheme === "light" ? "light" : "dark";
+    const scheme = useComputedColorScheme("light");
     const shadeIndex = getCorrectShade(scheme, theme);
 
     return theme.colors?.[color]?.[shadeIndex] ?? theme.colors.gray[shadeIndex];

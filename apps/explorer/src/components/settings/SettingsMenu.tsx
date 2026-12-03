@@ -1,9 +1,7 @@
 "use client";
 import {
     ActionIcon,
-    Group,
     Menu,
-    Text,
     useMantineTheme,
     type ActionIconProps,
 } from "@mantine/core";
@@ -53,12 +51,8 @@ const SettingsMenu: FC<SettingsMenuProps> = ({ buttonSize = "input-sm" }) => {
                     <ConnectionSettings onClick={handlers.close} />
                 </Menu.Item>
                 <Menu.Divider />
-                <Menu.Label>Global</Menu.Label>
                 <Menu.Item component="div">
-                    <Group justify="space-between">
-                        <Text fw="bold">Dark mode</Text>
-                        <ThemeToggle />
-                    </Group>
+                    <ThemeToggle />
                 </Menu.Item>
             </Menu.Dropdown>
         </Menu>

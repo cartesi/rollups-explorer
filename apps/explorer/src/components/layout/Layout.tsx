@@ -10,7 +10,6 @@ import {
     Group,
     NavLink,
     Stack,
-    Text,
     useMantineTheme,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
@@ -167,20 +166,19 @@ const Layout: FC<PropsWithChildren> = ({ children }) => {
                             />
                         </Stack>
 
-                        <Stack px="sm">
+                        <Stack px="sm" pb="lg">
+                            <Group justify="flex-end">
+                                <ConnectWallet showBalance={false} />
+                            </Group>
                             <Stack px="sm">
                                 <Divider label="Connection" />
                                 <ConnectionSettings onClick={closeMobileMenu} />
                             </Stack>
                             <Divider />
-                            <Group justify="space-between">
-                                <Text>Wallet</Text>
-                                <ConnectWallet showBalance={false} />
-                            </Group>
-                            <Group justify="space-between">
-                                <Text>Dark Mode</Text>
+
+                            <Stack pb="md">
                                 <ThemeToggle />
-                            </Group>
+                            </Stack>
                         </Stack>
                     </Stack>
                 </AppShell.Navbar>
