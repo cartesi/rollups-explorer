@@ -9,10 +9,6 @@ import {
 } from "@testing-library/react";
 import {
     anvil,
-    arbitrum,
-    arbitrumSepolia,
-    base,
-    baseSepolia,
     cannon,
     mainnet,
     optimism,
@@ -114,58 +110,6 @@ describe("CartesiScanNetworks component", () => {
         );
     });
 
-    it("Should display the Base network icon when chain set is Base Mainnet", () => {
-        useConfigMock.mockReturnValue({
-            chains: [base],
-        });
-
-        render(<Component />);
-
-        expect(screen.getByText("Base")).toBeInTheDocument();
-        expect(screen.getByRole("img").getAttribute("alt")).toEqual(
-            "The Base icon",
-        );
-    });
-
-    it("Should display the Base network icon when chain set is Base Sepolia", () => {
-        useConfigMock.mockReturnValue({
-            chains: [baseSepolia],
-        });
-
-        render(<Component />);
-
-        expect(screen.getByText("Base Sepolia")).toBeInTheDocument();
-        expect(screen.getByRole("img").getAttribute("alt")).toEqual(
-            "The Base icon",
-        );
-    });
-
-    it("Should display the Arbitrum network icon when chain set is Arbitrum Mainnet", () => {
-        useConfigMock.mockReturnValue({
-            chains: [arbitrum],
-        });
-
-        render(<Component />);
-
-        expect(screen.getByText("Arbitrum One")).toBeInTheDocument();
-        expect(screen.getByRole("img").getAttribute("alt")).toEqual(
-            "The Arbitrum icon",
-        );
-    });
-
-    it("Should display the Arbitrum network icon when chain set is Arbitrum Sepolia", () => {
-        useConfigMock.mockReturnValue({
-            chains: [arbitrumSepolia],
-        });
-
-        render(<Component />);
-
-        expect(screen.getByText("Arbitrum Sepolia")).toBeInTheDocument();
-        expect(screen.getByRole("img").getAttribute("alt")).toEqual(
-            "The Arbitrum icon",
-        );
-    });
-
     it("should list the networks cartesiscan supports as links to the live sites", async () => {
         render(<Component />);
 
@@ -182,17 +126,13 @@ describe("CartesiScanNetworks component", () => {
 
         expect(getByText(menuEl, "Mainnets")).toBeVisible();
         expect(getByText(menuEl, "Testnets")).toBeVisible();
-        expect(menuItems).toHaveLength(8);
+        expect(menuItems).toHaveLength(4);
 
         [
             ["Ethereum", "https://cartesiscan.io"],
             ["Sepolia", "https://sepolia.cartesiscan.io"],
-            ["Base", "https://base.cartesiscan.io"],
             ["OP Mainnet", "https://optimism.cartesiscan.io"],
             ["OP Sepolia", "https://optimism-sepolia.cartesiscan.io"],
-            ["Base Sepolia", "https://base-sepolia.cartesiscan.io"],
-            ["Arbitrum One", "https://arbitrum.cartesiscan.io"],
-            ["Arbitrum Sepolia", "https://arbitrum-sepolia.cartesiscan.io"],
         ].forEach(([expectedName, expectedLink]) => {
             expect(
                 getByText(menuEl, expectedName)

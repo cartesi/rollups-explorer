@@ -1,8 +1,4 @@
 import {
-    arbitrum,
-    arbitrumSepolia,
-    base,
-    baseSepolia,
     cannon,
     foundry,
     mainnet,
@@ -14,14 +10,10 @@ import {
 export const supportedChains = {
     [mainnet.id]: mainnet,
     [sepolia.id]: sepolia,
-    [base.id]: base,
-    [baseSepolia.id]: baseSepolia,
     [optimism.id]: optimism,
     [optimismSepolia.id]: optimismSepolia,
     [foundry.id]: foundry,
     [cannon.id]: cannon,
-    [arbitrum.id]: arbitrum,
-    [arbitrumSepolia.id]: arbitrumSepolia,
 } as const;
 
 export type SupportedChainId = keyof typeof supportedChains;

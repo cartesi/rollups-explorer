@@ -16,10 +16,6 @@ import { FC } from "react";
 import { TbCaretUpFilled, TbExternalLink } from "react-icons/tb";
 import {
     anvil,
-    arbitrum,
-    arbitrumSepolia,
-    base,
-    baseSepolia,
     cannon,
     mainnet,
     optimism,
@@ -27,8 +23,6 @@ import {
     sepolia,
 } from "viem/chains";
 import { useConfig } from "wagmi";
-import ArbitrumIcon from "../icons/Arbitrum";
-import BaseIcon from "../icons/Base";
 import CannonIcon from "../icons/Cannon";
 import EthereumIcon from "../icons/Ethereum";
 import HardhatIcon from "../icons/Hardhat";
@@ -39,11 +33,7 @@ const chainIds = [
     sepolia.id,
     optimism.id,
     optimismSepolia.id,
-    base.id,
-    baseSepolia.id,
     anvil.id,
-    arbitrum.id,
-    arbitrumSepolia.id,
     cannon.id,
 ] as const;
 
@@ -75,18 +65,6 @@ const mainnets: NetworkGroup[] = [
         chainId: optimism.id,
         externalLink: "https://optimism.cartesiscan.io",
     },
-    {
-        Icon: BaseIcon,
-        text: base.name,
-        chainId: base.id,
-        externalLink: "https://base.cartesiscan.io",
-    },
-    {
-        Icon: ArbitrumIcon,
-        text: arbitrum.name,
-        chainId: arbitrum.id,
-        externalLink: "https://arbitrum.cartesiscan.io",
-    },
 ];
 
 const testnets: NetworkGroup[] = [
@@ -101,19 +79,6 @@ const testnets: NetworkGroup[] = [
         text: optimismSepolia.name,
         chainId: optimismSepolia.id,
         externalLink: "https://optimism-sepolia.cartesiscan.io",
-    },
-
-    {
-        Icon: BaseIcon,
-        text: baseSepolia.name,
-        chainId: baseSepolia.id,
-        externalLink: "https://base-sepolia.cartesiscan.io",
-    },
-    {
-        Icon: ArbitrumIcon,
-        text: arbitrumSepolia.name,
-        chainId: arbitrumSepolia.id,
-        externalLink: "https://arbitrum-sepolia.cartesiscan.io",
     },
 ];
 

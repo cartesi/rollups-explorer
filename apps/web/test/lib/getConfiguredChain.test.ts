@@ -26,7 +26,7 @@ describe("getConfiguredChain", () => {
 
         expect(stub).toHaveBeenCalledTimes(1);
         expect(stub).toHaveBeenCalledWith(
-            "The Chain id 56 is not supported. Supported Chains: [1, 10, 8453, 13370, 31337, 42161, 84532, 421614, 11155111, 11155420]. 31337 will be used instead.",
+            "The Chain id 56 is not supported. Supported Chains: [1, 10, 13370, 31337, 11155111, 11155420]. 31337 will be used instead.",
         );
     });
 

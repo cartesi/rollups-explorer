@@ -1,10 +1,10 @@
 import { AutoloadResult } from "@shazow/whatsabi";
 import { Hex } from "viem";
-import { baseSepolia } from "viem/chains";
+import { sepolia } from "viem/chains";
 
 type ABI = AutoloadResult["abi"];
 
-const chainId = baseSepolia.id;
+const chainId = sepolia.id;
 const payload: Hex =
     "0xa9059cbb0000000000000000000000000769e15f8d7042969aeb78e73b54192b3c4ec8bc000000000000000000000000000000000000000000000000000000000007a120";
 const destination: Hex = "0x036cbd53842c5426634e7929541ec2318f3dcf7e";

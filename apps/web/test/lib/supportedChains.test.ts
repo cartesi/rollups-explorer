@@ -8,12 +8,8 @@ describe("SupportedChains functionalities", () => {
         expect(Object.keys(supportedChains)).toStrictEqual([
             "1",
             "10",
-            "8453",
             "13370",
             "31337",
-            "42161",
-            "84532",
-            "421614",
             "11155111",
             "11155420",
         ]);
